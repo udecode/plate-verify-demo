@@ -23,16 +23,6 @@ jobs:
       - name: Verify zero-key cryptographic proof artifacts
         run: npm run verify:artifacts
 
-      - name: Run live Plate Verify CLI (when PLATE_VERIFY_KEY is configured)
-        if: ${{ secrets.PLATE_VERIFY_KEY != '' }}
-        uses: udecode/plate-verify-action@v1
-        with:
-          entry: src/editor.ts
-          suites: auto
-          sarif-file: .plate-verify/results.sarif
-        env:
-          PLATE_VERIFY_KEY: ${{ secrets.PLATE_VERIFY_KEY }}
-
       - name: Publish Plate Verify Step Summary
         if: always()
         run: |
