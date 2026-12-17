@@ -1,0 +1,22 @@
+{
+  "domain": "plate-compliance-pdf-attestation.v1.",
+  "payload": {
+    "canaryToken": "CANARY-CONFIDENTIAL-DEAL-4990",
+    "canaryZeroBytesVerified": true,
+    "generatedAt": "2026-12-17T18:00:00.000Z",
+    "kid": "demo-pdf-k1",
+    "metadataScrubbed": true,
+    "policyVersion": "2026-12-17.demo",
+    "redactedPdfSha256": "9b71e85ac0aad1ec192bb8e43c77c9ede828e58ee982adf3f95f74a12dfd3dae",
+    "recipient": "external-counsel",
+    "v": 1
+  },
+  "publicKeyJwk": {
+    "crv": "Ed25519",
+    "kid": "demo-pdf-k1",
+    "kty": "OKP",
+    "x": "kUllTrz4_5iEEPONZ-CtQBLhMHxOe21ZKnebFUkzX54"
+  },
+  "signature": "ApRVVD-HA4p296meVqHkwIHpy8XuLzWPXKQrdrGRZ2YBic_Gj29EvBIqZZnGQ5Y4I6Fjt2RJ3lh0EtC-K8UjAg",
+  "unredactedSourceSha256": "a792a3a7a3e689611614c37b38e2d690301835b088d2c9ef97596a9c3fee8035"
+}

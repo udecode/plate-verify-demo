@@ -1,0 +1,101 @@
+{
+  "evidence": {
+    "chainResults": [
+      {
+        "checkedCount": 2,
+        "headHash": "9c68ffb366f4d74964eb9fb31e851eabf8c439f667d63a879fdbe4f7a91d363c",
+        "ok": true,
+        "room": "deal-room-q4"
+      }
+    ],
+    "entries": [
+      {
+        "actor": "agent:draft-bot",
+        "at": 1797530120000,
+        "code": "agent-propose-only",
+        "kind": "submit",
+        "reason": "Agents must submit tracked proposals rather than direct commits.",
+        "room": "deal-room-q4",
+        "category": "refused"
+      },
+      {
+        "at": 1797530180000,
+        "documentSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "format": "pdf",
+        "pdfSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "policyVersion": "2026-12-17.demo",
+        "recipient": "external-counsel",
+        "redactedBlockCount": 1,
+        "redactedPatternCount": 1,
+        "room": "deal-room-q4",
+        "category": "export"
+      },
+      {
+        "actor": "counsel-admin",
+        "at": 1797535359110,
+        "changeDigest": "9eb0ae2b2a8f6225437da970398c2cf59a4387cdd7767eebeaaf8dae4c46b852",
+        "entryHash": "6ddc25205d62992deffd67f44ab37cf863b599f343fd0a97bb484619aef2b0f2",
+        "epoch": "86fa6228-5c06-4e81-8b9b-52a3b5ac0cc5",
+        "grantMetaHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "policyVersion": "2026-12-17.demo",
+        "prevHash": "99b4e933215d99470976ab82edafaedda12db42dd77f5adc5161b44151e61642",
+        "principal": "counsel-admin",
+        "room": "deal-room-q4",
+        "seq": 1,
+        "source": "server",
+        "version": 1,
+        "writer": "server:counsel-admin",
+        "category": "settled"
+      },
+      {
+        "actor": "reviewer-alice",
+        "at": 1797535359113,
+        "changeDigest": "0ffedb757ac7724c60c763cddb00cf332d4045a21077f028ba48c9f4892d2dc7",
+        "entryHash": "9c68ffb366f4d74964eb9fb31e851eabf8c439f667d63a879fdbe4f7a91d363c",
+        "epoch": "86fa6228-5c06-4e81-8b9b-52a3b5ac0cc5",
+        "grantMetaHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "policyVersion": "2026-12-17.demo",
+        "prevHash": "6ddc25205d62992deffd67f44ab37cf863b599f343fd0a97bb484619aef2b0f2",
+        "principal": "reviewer-alice",
+        "room": "deal-room-q4",
+        "seq": 2,
+        "source": "server",
+        "version": 2,
+        "writer": "server:reviewer-alice",
+        "category": "settled"
+      }
+    ],
+    "format": "json",
+    "generatedAtMs": 1797530240000,
+    "payload": "{\"chainResults\":[{\"checkedCount\":2,\"headHash\":\"9c68ffb366f4d74964eb9fb31e851eabf8c439f667d63a879fdbe4f7a91d363c\",\"ok\":true,\"room\":\"deal-room-q4\"}],\"entries\":[{\"actor\":\"agent:draft-bot\",\"at\":1797530120000,\"category\":\"refused\",\"code\":\"agent-propose-only\",\"kind\":\"submit\",\"reason\":\"Agents must submit tracked proposals rather than direct commits.\",\"room\":\"deal-room-q4\"},{\"at\":1797530180000,\"category\":\"export\",\"documentSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"format\":\"pdf\",\"pdfSha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"policyVersion\":\"2026-12-17.demo\",\"recipient\":\"external-counsel\",\"redactedBlockCount\":1,\"redactedPatternCount\":1,\"room\":\"deal-room-q4\"},{\"actor\":\"counsel-admin\",\"at\":1797535359110,\"category\":\"settled\",\"changeDigest\":\"9eb0ae2b2a8f6225437da970398c2cf59a4387cdd7767eebeaaf8dae4c46b852\",\"entryHash\":\"6ddc25205d62992deffd67f44ab37cf863b599f343fd0a97bb484619aef2b0f2\",\"epoch\":\"86fa6228-5c06-4e81-8b9b-52a3b5ac0cc5\",\"grantMetaHash\":\"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\",\"policyVersion\":\"2026-12-17.demo\",\"prevHash\":\"99b4e933215d99470976ab82edafaedda12db42dd77f5adc5161b44151e61642\",\"principal\":\"counsel-admin\",\"room\":\"deal-room-q4\",\"seq\":1,\"source\":\"server\",\"version\":1,\"writer\":\"server:counsel-admin\"},{\"actor\":\"reviewer-alice\",\"at\":1797535359113,\"category\":\"settled\",\"changeDigest\":\"0ffedb757ac7724c60c763cddb00cf332d4045a21077f028ba48c9f4892d2dc7\",\"entryHash\":\"9c68ffb366f4d74964eb9fb31e851eabf8c439f667d63a879fdbe4f7a91d363c\",\"epoch\":\"86fa6228-5c06-4e81-8b9b-52a3b5ac0cc5\",\"grantMetaHash\":\"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\",\"policyVersion\":\"2026-12-17.demo\",\"prevHash\":\"6ddc25205d62992deffd67f44ab37cf863b599f343fd0a97bb484619aef2b0f2\",\"principal\":\"reviewer-alice\",\"room\":\"deal-room-q4\",\"seq\":2,\"source\":\"server\",\"version\":2,\"writer\":\"server:reviewer-alice\"}],\"generatedAtMs\":1797530240000,\"policyVersion\":\"2026-12-17.demo\",\"profileIssues\":[],\"profileReady\":true,\"profileSummary\":\"policyVersion=2026-12-17.demo redaction=true agentProposeOnly=true auditHashChain=true approvalGate=true mediaAllowlist=true networkAllowlist=false lockAuthorityRestricted=false comments=false docShare=false e2eeBlobs=false governance=false rasterImageRedaction=false scopedLensSync=false workspaceQuery=false\",\"totalMatched\":4,\"truncated\":false,\"v\":1}",
+    "payloadSha256": "bb68590755de5637c2f726da73ec241919c2f9004c179dcabb2e9c9bf4051d2d",
+    "policyVersion": "2026-12-17.demo",
+    "profileIssues": [],
+    "profileReady": true,
+    "profileSummary": "policyVersion=2026-12-17.demo redaction=true agentProposeOnly=true auditHashChain=true approvalGate=true mediaAllowlist=true networkAllowlist=false lockAuthorityRestricted=false comments=false docShare=false e2eeBlobs=false governance=false rasterImageRedaction=false scopedLensSync=false workspaceQuery=false",
+    "receipt": "pr1.audit-evidence.eyJhbGxDaGFpbnNWYWxpZCI6dHJ1ZSwiZW50cnlDb3VudCI6NCwiZm9ybWF0IjoianNvbiIsImdlbmVyYXRlZEF0TXMiOjE3OTc1MzAyNDAwMDAsImtpZCI6ImRlbW8tYXVkaXQtazEiLCJwYXlsb2FkU2hhMjU2IjoiYmI2ODU5MDc1NWRlNTYzN2MyZjcyNmRhNzNlYzI0MTkxOWMyZjkwMDRjMTc5ZGNhYmIyZTljOWJmNDA1MWQyZCIsInBvbGljeVZlcnNpb24iOiIyMDI2LTEyLTE3LmRlbW8iLCJwcm9maWxlUmVhZHkiOnRydWUsInRvdGFsTWF0Y2hlZCI6NCwidHJ1bmNhdGVkIjpmYWxzZSwidiI6MSwidmVyaWZpZWRSb29tQ291bnQiOjF9.tg3jec_mXn4ZhoyEShpAJzxFi0vCWQLsuQTLQoELFquPabTakdy4NdzdWE0n2Q_LuEuMYz6tjWHPvKD4M_-vDA",
+    "receiptPayload": {
+      "allChainsValid": true,
+      "entryCount": 4,
+      "format": "json",
+      "generatedAtMs": 1797530240000,
+      "kid": "demo-audit-k1",
+      "payloadSha256": "bb68590755de5637c2f726da73ec241919c2f9004c179dcabb2e9c9bf4051d2d",
+      "policyVersion": "2026-12-17.demo",
+      "profileReady": true,
+      "totalMatched": 4,
+      "truncated": false,
+      "v": 1,
+      "verifiedRoomCount": 1
+    },
+    "totalMatched": 4,
+    "truncated": false
+  },
+  "note": "Generated by @plate-business/security-kernel exportAuditEvidence() over a live SyncServer WORM hash chain using a demo Ed25519 keypair. Verify locally with node scripts/verify-proof-artifacts.mjs (zero API key).",
+  "publicKeyJwk": {
+    "crv": "Ed25519",
+    "kid": "demo-audit-k1",
+    "kty": "OKP",
+    "x": "E_Ms7DyJQs7NdvLhBphNjnvas2A9Lx5nzVnrBCX3u3o"
+  }
+}

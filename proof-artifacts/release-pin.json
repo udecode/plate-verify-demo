@@ -1,0 +1,11 @@
+{
+  "description": "Public Ed25519 release-signing key pinned inside @platejs/cli and udecode/plate-verify-action@v1. Every downloaded plate-verify bundle is SHA-256 hashed and Ed25519-verified offline against this key before execution.",
+  "pinnedReleaseKey": {
+    "crv": "Ed25519",
+    "kid": "plate-release-v1",
+    "kty": "OKP",
+    "x": "ut1NVrUVHfHLkSIZt-9rt1OJOR7dUN2N3lcKnT65mww"
+  },
+  "releaseManifestEndpoint": "https://api.platejs.org/verify/releases/latest?format=manifest",
+  "verificationContract": "Ed25519.verify(pinnedReleaseKey, base64url(signature), `${kid}:${version}:${sha256}:${size}`)"
+}

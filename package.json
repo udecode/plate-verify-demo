@@ -1,0 +1,20 @@
+{
+  "name": "plate-verify-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3-minute CTO/CISO verification demo for Plate Business and plate verify CI (zero Plate hosting, zero customer PII).",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/security-policy.test.mjs",
+    "verify:artifacts": "node scripts/verify-proof-artifacts.mjs"
+  },
+  "dependencies": {
+    "platejs": "54.0.0-beta.89",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
+    "unified": "^11.0.5"
+  }
+}
