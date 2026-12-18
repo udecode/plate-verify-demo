@@ -12,7 +12,7 @@
     "verify:artifacts": "node scripts/verify-proof-artifacts.mjs"
   },
   "dependencies": {
-    "platejs": "54.0.0-beta.89",
+    "platejs": "54.0.0-beta.94",
     "remark-parse": "^11.0.0",
     "remark-stringify": "^11.0.0",
     "unified": "^11.0.5"
