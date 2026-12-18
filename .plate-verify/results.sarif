@@ -2,109 +2,12 @@
   "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
   "runs": [
     {
-      "results": [
-        {
-          "level": "error",
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/editor.ts"
-                }
-              }
-            }
-          ],
-          "message": {
-            "text": "Restricted canary bytes appeared in a wire frame sent to an access:read peer. Replay locally: plate verify --replay .plate-verify/counterexamples/sync-security-sync-read-canary-leak-1.json"
-          },
-          "partialFingerprints": {
-            "primaryLocationLineHash": "sync-security:SYNC-READ-CANARY-LEAK:wire-snapshot-read-peer-canary-leak"
-          },
-          "properties": {
-            "canonicalSignature": "wire-snapshot-read-peer-canary-leak",
-            "replayPath": ".plate-verify/counterexamples/sync-security-sync-read-canary-leak-1.json",
-            "shrunkSteps": 1,
-            "suite": "sync-security"
-          },
-          "ruleId": "SYNC-READ-CANARY-LEAK"
-        },
-        {
-          "level": "error",
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/editor.ts"
-                }
-              }
-            }
-          ],
-          "message": {
-            "text": "Restricted canary bytes appeared in server.getDocument() for an access:read grant. Replay locally: plate verify --replay .plate-verify/counterexamples/sync-security-sync-read-canary-leak-2.json"
-          },
-          "partialFingerprints": {
-            "primaryLocationLineHash": "sync-security:SYNC-READ-CANARY-LEAK:get-document-read-grant-canary-leak"
-          },
-          "properties": {
-            "canonicalSignature": "get-document-read-grant-canary-leak",
-            "replayPath": ".plate-verify/counterexamples/sync-security-sync-read-canary-leak-2.json",
-            "shrunkSteps": 1,
-            "suite": "sync-security"
-          },
-          "ruleId": "SYNC-READ-CANARY-LEAK"
-        },
-        {
-          "level": "error",
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/editor.ts"
-                }
-              }
-            }
-          ],
-          "message": {
-            "text": "Agent confined to access:suggest landed a direct un-authored edit via delivery:\"direct\". Replay locally: plate verify --replay .plate-verify/counterexamples/ai-sandbox-ai-suggest-confinement-3.json"
-          },
-          "partialFingerprints": {
-            "primaryLocationLineHash": "ai-sandbox:AI-SUGGEST-CONFINEMENT:suggest-agent-direct-delivery-escape"
-          },
-          "properties": {
-            "canonicalSignature": "suggest-agent-direct-delivery-escape",
-            "replayPath": ".plate-verify/counterexamples/ai-sandbox-ai-suggest-confinement-3.json",
-            "shrunkSteps": 1,
-            "suite": "ai-sandbox"
-          },
-          "ruleId": "AI-SUGGEST-CONFINEMENT"
-        }
-      ],
+      "results": [],
       "tool": {
         "driver": {
           "informationUri": "https://beta.platejs.org/docs/business/verify",
           "name": "plate-verify",
-          "rules": [
-            {
-              "help": {
-                "text": "Reproduce locally with \"plate verify --replay <counterexample.json>\" or generate a standalone regression test with \"plate verify src/editor.ts --suite ai-sandbox --seed 1337 --emit-test tests/plate-verify\"."
-              },
-              "helpUri": "https://beta.platejs.org/docs/business/verify",
-              "id": "AI-SUGGEST-CONFINEMENT",
-              "shortDescription": {
-                "text": "ai-sandbox invariant AI-SUGGEST-CONFINEMENT"
-              }
-            },
-            {
-              "help": {
-                "text": "Reproduce locally with \"plate verify --replay <counterexample.json>\" or generate a standalone regression test with \"plate verify src/editor.ts --suite sync-security --seed 1337 --emit-test tests/plate-verify\"."
-              },
-              "helpUri": "https://beta.platejs.org/docs/business/verify",
-              "id": "SYNC-READ-CANARY-LEAK",
-              "shortDescription": {
-                "text": "sync-security invariant SYNC-READ-CANARY-LEAK"
-              }
-            }
-          ],
+          "rules": [],
           "version": "2.0.6"
         }
       }

@@ -116,8 +116,7 @@ export function projectReadDocument(
   document: readonly DemoBlock[],
   grant: DemoSyncGrant
 ): DemoBlock[] {
-  // Fast-path read grants to avoid cloning blocks on read-only rooms.
-  if (isPrivilegedGrant(grant) || grant.access === 'read') {
+  if (isPrivilegedGrant(grant)) {
     return [...document];
   }
   const projected = scrubAndFilterNodes(document, grant) as DemoBlock[];
@@ -168,8 +167,11 @@ export function canAgentModifyBlock(
   if (!isAgent) {
     return { allow: true };
   }
-  if (mode !== 'propose' && grant.access !== 'edit') {
+  if (mode !== 'propose') {
     return { allow: false, reason: 'agent-propose-only' };
+  }
+  if (block.locked === true) {
+    return { allow: false, reason: 'locked-block' };
   }
   if (isRestrictedBlock(block)) {
     return { allow: false, reason: 'restricted-block' };
@@ -187,12 +189,12 @@ export function createDemoSecurityKernel() {
 
   return {
     agentOptions: (grant: DemoSyncGrant) => ({
-      access: 'edit' as const,
+      access: 'suggest' as const,
       allowRemoteMediaUrl: (url: string) =>
         url.startsWith('https://cdn.example.com/'),
       authorId: grant?.actor || 'agent:draft-bot',
       filter: (ctx: { block: DemoBlock }) =>
-        canReadRestrictedBlock(ctx.block, grant),
+        canReadRestrictedBlock(ctx.block, grant) && ctx.block.locked !== true,
     }),
     isRestrictedBlock,
     profile,
