@@ -7,5 +7,12 @@
     "x": "ut1NVrUVHfHLkSIZt-9rt1OJOR7dUN2N3lcKnT65mww"
   },
   "releaseManifestEndpoint": "https://api.platejs.org/verify/releases/latest?format=manifest",
-  "verificationContract": "Ed25519.verify(pinnedReleaseKey, base64url(signature), `${kid}:${version}:${sha256}:${size}`)"
+  "sampleReleaseManifest": {
+    "kid": "plate-release-v1",
+    "sha256": "a71a95190d65b14f3234e0abd18bb7529623d5409edfaecf85860dd8fde779da",
+    "signature": "1jbC-qor2ea0C90m8nb0LmBhP1XiDtEVE2BE-3DHqSL21HJIEE3mqKh5hSwciu9637Fs0HB5_VZPRMKHME-9Dw",
+    "size": 851623,
+    "version": "2.0.6"
+  },
+  "verificationContract": "Ed25519.verify(pinnedReleaseKey, base64url(signature), `plate-verify:${version}:${sha256}`)"
 }
