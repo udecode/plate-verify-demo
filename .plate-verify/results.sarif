@@ -8,7 +8,7 @@
           "informationUri": "https://beta.platejs.org/docs/business/verify",
           "name": "plate-verify",
           "rules": [],
-          "version": "2.0.2"
+          "version": "2.0.6"
         }
       }
     }

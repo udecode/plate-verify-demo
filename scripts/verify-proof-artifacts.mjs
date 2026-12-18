@@ -169,6 +169,12 @@ async function verifyReleasePinArtifact() {
     readFileSync(join(artifactsDir, 'release-pin.json'), 'utf8')
   );
   assert.equal(pin.pinnedReleaseKey.kid, 'plate-release-v1');
+  assert.equal(
+    pin.verificationContract,
+    'Ed25519.verify(pinnedReleaseKey, base64url(signature), `plate-verify:${version}:${sha256}`)',
+    'verificationContract must match plate-verify:${version}:${sha256}'
+  );
+
   const imported = await crypto.subtle.importKey(
     'jwk',
     {
@@ -181,8 +187,47 @@ async function verifyReleasePinArtifact() {
     ['verify']
   );
   assert.equal(imported.type, 'public');
+
+  const manifest = pin.sampleReleaseManifest;
+  assert.ok(manifest && typeof manifest === 'object', 'Missing sampleReleaseManifest');
+  assert.equal(manifest.kid, pin.pinnedReleaseKey.kid);
+
+  const signingInput = `plate-verify:${manifest.version}:${manifest.sha256}`;
+  const valid = await verifyEd25519(
+    pin.pinnedReleaseKey,
+    signingInput,
+    manifest.signature
+  );
+  assert.equal(
+    valid,
+    true,
+    'Ed25519 signature on sampleReleaseManifest failed against plate-verify:${version}:${sha256}'
+  );
+
+  const tamperedValid = await verifyEd25519(
+    pin.pinnedReleaseKey,
+    `${signingInput}x`,
+    manifest.signature
+  );
+  assert.equal(
+    tamperedValid,
+    false,
+    'Tampered release manifest signing input must fail'
+  );
+
+  const legacyFormatValid = await verifyEd25519(
+    pin.pinnedReleaseKey,
+    `${manifest.kid}:${manifest.version}:${manifest.sha256}:${manifest.size}`,
+    manifest.signature
+  );
+  assert.equal(
+    legacyFormatValid,
+    false,
+    'Legacy kid:version:sha256:size signing input must fail'
+  );
+
   console.log(
-    `[OK] Release signing key pin valid (kid=${pin.pinnedReleaseKey.kid}, x=${pin.pinnedReleaseKey.x.slice(0, 12)}...)`
+    `[OK] Release signing key pin & contract verified (kid=${pin.pinnedReleaseKey.kid}, version=${manifest.version}, sha256=${manifest.sha256.slice(0, 12)}..., 1-byte tamper rejected)`
   );
 }
 
